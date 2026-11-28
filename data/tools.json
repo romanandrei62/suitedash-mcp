@@ -1762,7 +1762,7 @@
     {
       "name": "record_payment",
       "title": "Record Invoice Settlement",
-      "description": "Asks the person to confirm in the app before it acts. Record a completed invoice settlement without collecting funds. May send receipts, run automations, or grant access.",
+      "description": "Asks the person to confirm in the app before it acts. Record a completed invoice settlement without collecting funds. May send receipts, run automations, or grant access. The entry uses a manual payment type configured for the account and reduces the invoice balance by the recorded amount. If the amount is omitted, the tool can apply the full eligible balance. When accounting sync is configured, the settlement can also be sent to the connected accounting system.",
       "annotations": {
         "title": "Record Invoice Settlement",
         "readOnlyHint": false,
@@ -2674,7 +2674,7 @@
     {
       "name": "update_subscription",
       "title": "Update Subscription",
-      "description": "Asks the person to confirm in the app before it acts. Change a subscription's quantity, rate, discount, tax, next bill date or billing cycle; never its client or plan.",
+      "description": "Asks the person to confirm in the app before it acts. Change a subscription's quantity, rate, discount, tax, next bill date or billing cycle; never its client or plan. The client can see the updated billing terms. If billing was paused because the amount was below the payment processor's minimum, an edit that meets the minimum can resume automatic billing. A future billing date can also resume scheduled billing if the date change clears a stale payment verification hold. Saving the edit does not initiate an immediate charge.",
       "annotations": {
         "title": "Update Subscription",
         "readOnlyHint": false,

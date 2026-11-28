@@ -2,7 +2,7 @@
 
 This list is generated from the live SuiteDash MCP server's tool definitions. Nobody edits it by hand.
 
-Last updated: 2026-11-27 (UTC).
+Last updated: 2026-11-28 (UTC).
 
 The server's own `tools/list` is always authoritative. Your A.I. app loads the live list each time it connects, and each person is offered only the tools an admin switched on for them that the account's plan includes.
 
@@ -196,7 +196,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `read_proposal` | Get Proposal Details | Read one proposal (status, value, valid until, recipients, pages, reminders) when the person sees it on the list. | Read |
 | `read_sales_room` | Get Sales Room Details | Read one Sales Room: its prospect, design, active or revoked status, private link, when they last opened it. | Read |
 | `read_subscription` | Get Subscription Details | Read one client's subscription: what it bills, how often, its next bill date, status, tax and discount. | Read |
-| `record_payment` | Record Invoice Settlement | Record a completed invoice settlement without collecting funds. May send receipts, run automations, or grant access. | Changes data, asks first |
+| `record_payment` | Record Invoice Settlement | Record a completed invoice settlement without collecting funds. May send receipts, run automations, or grant access. The entry uses a manual payment type configured for the account and reduces the invoice balance by the recorded amount. If the amount is omitted, the tool can apply the full eligible balance. When accounting sync is configured, the settlement can also be sent to the connected accounting system. | Changes data, asks first |
 | `resend_invoice` | Resend Invoice | Email an open or partly paid invoice to its client again, as a reminder to pay it. | Changes data, asks first |
 | `revoke_sales_room` | Revoke Sales Room | Revoke a prospect's Sales Room link so it stops working; it can be reactivated later. | Changes data, asks first |
 | `send_estimate` | Send Estimate | Send an estimate to the people on it: a draft opens, and each of them is emailed it to approve. | Changes data, asks first |
@@ -204,7 +204,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `update_estimate` | Update Draft Estimate | Change a draft estimate's title, due date, amount, client Note or Custom Fields, as the person's estimate screen allows. | Changes data, asks first |
 | `update_invoice_draft` | Update Draft Invoice | Change a draft invoice's title, due date, amount, client Note or Custom Fields, as the person's invoice screen allows. | Changes data, asks first |
 | `update_proposal` | Update Draft Proposal | Change a draft proposal's title or due date, as the proposal editor lets the person asking. Its pages are not touched. | Changes data, asks first |
-| `update_subscription` | Update Subscription | Change a subscription's quantity, rate, discount, tax, next bill date or billing cycle; never its client or plan. | Changes data, asks first |
+| `update_subscription` | Update Subscription | Change a subscription's quantity, rate, discount, tax, next bill date or billing cycle; never its client or plan. The client can see the updated billing terms. If billing was paused because the amount was below the payment processor's minimum, an edit that meets the minimum can resume automatic billing. A future billing date can also resume scheduled billing if the date change clears a stale payment verification hold. Saving the edit does not initiate an immediate charge. | Changes data, asks first |
 
 ## Expenses
 
