@@ -2,7 +2,7 @@
 
 This list is generated from the live SuiteDash MCP server's tool definitions. Nobody edits it by hand.
 
-Last updated: 2026-11-28 (UTC).
+Last updated: 2026-11-29 (UTC).
 
 The server's own `tools/list` is always authoritative. Your A.I. app loads the live list each time it connects, and each person is offered only the tools an admin switched on for them that the account's plan includes.
 
@@ -49,7 +49,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `delete_contact` | Deactivate Contact | Set a contact inactive, as Set Inactive on the CRM screen does for the person asking; their portal login closes too. | Changes data, asks first |
 | `delete_follow_up` | Delete Follow-Up | Delete a follow-up for good; it leaves its calendars. | Changes data, asks first |
 | `delete_note` | Delete Note | Delete a note as the note screen lets the person asking; a note that came from a support ticket stays. | Changes data, asks first |
-| `find_circle` | Find Circles | Find or list circles by name, oldest or newest first, as the Circles list shows them. Use before a circle id. | Read |
+| `find_circle` | Find Circles | Find or list circles by name, oldest or newest first, as shown in the Circles list. Results include circle IDs. | Read |
 | `find_company` | Find Companies | Find or list companies by name, category, tag, role, salesperson, coordinator, idle or inactive, oldest or newest first. | Read |
 | `find_contact` | Find Contacts | Find or list contacts by name, email, role, tag, company, salesperson, coordinator, circle, custom field or when added. | Read |
 | `find_follow_up` | Find Follow-Ups | Find or list follow-ups by status, category, contact, host, due dates or name, or oldest or newest first. | Read |
@@ -96,7 +96,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | Name | Title | What it does | Kind |
 |---|---|---|---|
 | `add_subtask` | Add Subtask | Add a subtask (a checklist step) under a task named by its title or id; it goes to that task's assignee. | Changes data, asks first |
-| `add_task_follower` | Add Task Follower | Add one person to a task's followers, by the user id find_colleague gives; followers are sent its comments. | Changes data, asks first |
+| `add_task_follower` | Add Task Follower | Add an eligible person to a task by user ID. Followers receive the task's comments. | Changes data, asks first |
 | `apply_project_template` | Apply Task Template to Project | Apply one of the account's task templates to a project, dated from a chosen day. | Changes data, asks first |
 | `archive_project` | Archive Project | Archive a project off the Projects list; restore_project brings it back. | Changes data, asks first |
 | `archive_work_request` | Archive Work Request | Archive a client's work request, moving it off the Work Requests list; restore_work_request brings it back. | Changes data, asks first |
@@ -113,8 +113,8 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `delete_task` | Delete Task | Delete a task, as the person asking could on the task screen. Its files and subtasks go with it. | Changes data, asks first |
 | `delete_task_comment` | Delete Task Comment | Delete a comment the person wrote on a task, by its id, its words, or else their newest; never the Agent's own. | Changes data, asks first |
 | `duplicate_project` | Duplicate Project | Start a copy of a project with its tasks and team; it is made in the background. | Changes data, asks first |
-| `find_project` | Find Projects | Find or list projects by name, oldest or newest first, on the Projects list of the person asking. Use before its id. | Read |
-| `find_task` | Find Tasks | Find or list tasks by title, oldest or newest first, or one project's, on the person's task lists. Use before its id. | Read |
+| `find_project` | Find Projects | Find or list visible projects by name, oldest or newest first. Results include project IDs. | Read |
+| `find_task` | Find Tasks | Find or list visible tasks by title or project, oldest or newest first. Results include task IDs. | Read |
 | `find_work_request` | Find Work Requests | Find clients' work requests by name, client, status or day they came in, newest or oldest first: what awaits triage. | Read |
 | `link_task_start_date` | Link Task Start Date | Link a task's Start Date to the Due Date of another task in its project, with days of lag. | Changes data, asks first |
 | `move_subtask` | Move Subtask | Move one subtask (a checklist step) of a task to another place in its list, or put it first; 1 is the top. | Changes data, asks first |
@@ -146,9 +146,9 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 |---|---|---|---|
 | `act_on_timers` | Update Several Timers | Complete, pause, resume, delete, restore or move several timers to other work at once; each skipped one says why. | Changes data, asks first |
 | `add_time_entry` | Add Time Entry | Add a stretch to a timer, finished or billed too; start and end are required, and a running timer is refused. | Changes data, asks first |
-| `bill_timer` | Bill Timer | Bill the stretches preview_timer_billing priced, its priced value repeated; bills nothing if anything changed. | Changes data, asks first |
-| `bill_timers` | Bill Several Timers | Bill several timers onto one document at the price preview_timer_billing gave; bills nothing if anything changed. | Changes data, asks first |
-| `delete_time_entry` | Delete Time Entry | Delete one or several stretches of a timer by their ids from read_timer; one running or invoiced refuses them all. | Changes data, asks first |
+| `bill_timer` | Bill Timer | Bill time from one timer using its pricing preview. A changed price or billing selection prevents billing. | Changes data, asks first |
+| `bill_timers` | Bill Several Timers | Bill multiple timers on one document using their pricing preview. A changed price or selection prevents billing. | Changes data, asks first |
+| `delete_time_entry` | Delete Time Entry | Delete selected stretches of a timer by ID. If any stretch is running or invoiced, none are deleted. | Changes data, asks first |
 | `delete_timer` | Delete Timer | Delete a timer by its title or id; one with any invoiced time is refused. | Changes data, asks first |
 | `find_timer` | Find Timers | Find time-tracking timers by title, client, project, task, status, billing or owner, or oldest or newest first. | Read |
 | `finish_timer` | Complete Timer | Mark a paused timer Completed by its title or id; one running, already completed or with no recorded time is refused. | Changes data, asks first |
@@ -163,14 +163,14 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `resume_timer` | Resume Timer | Run a paused or completed timer again by its title or id; running a completed one clears its Completed. | Changes data, asks first |
 | `set_timer_day` | Set Timer Hours for One Day | Set a timer's total hours for one day, such as 3.5; refused below the hours billed that day or while it runs that day. | Changes data, asks first |
 | `start_timer` | Start Timer | Start a running timer now in the person's own name at their own rate (takes no rate), beside any already running. | Changes data, asks first |
-| `update_time_entry` | Update Time Entry | Correct one stretch of a timer by its id from read_timer; one running or on an invoice is refused. | Changes data, asks first |
+| `update_time_entry` | Update Time Entry | Correct one stretch of a timer by ID. A running stretch or one already on an invoice cannot be changed. | Changes data, asks first |
 | `update_timer` | Update Timer | Rename a timer, change its rate, note or billable switch, or tag it and take off tags; a new rate reprices tracked time. | Changes data, asks first |
 
 ## Invoicing and payments
 
 | Name | Title | What it does | Kind |
 |---|---|---|---|
-| `adjust_client_balance` | Adjust Client Balance | Top up, take away from or set a client's prepaid balance (credit, hours, sessions), by the id read_client_balance gives. | Changes data, asks first |
+| `adjust_client_balance` | Adjust Client Balance | Add, subtract or set a client's prepaid credit, hours or sessions by balance ID. | Changes data, asks first |
 | `cancel_subscription` | Cancel Subscription | Cancel a subscription for good: it can email the client, fire the webhook and end paid and course access. | Changes data, asks first |
 | `create_estimate` | Create Draft Estimate | Draft an estimate: a quote, not a bill. It is never sent. | Changes data |
 | `create_invoice_draft` | Create Draft Invoice | Draft an invoice for a client. It is never sent; a person decides that. | Changes data |
@@ -180,7 +180,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `delete_invoice_draft` | Delete Draft Invoice | Delete a draft invoice as the invoice list's Delete lets the person asking. Anything already sent or paid stays. | Changes data, asks first |
 | `delete_proposal` | Delete Draft Proposal | Delete a draft proposal as the proposal list's Delete lets the person asking. One already sent or signed stays. | Changes data, asks first |
 | `find_estimate` | Find Estimates | Find or list estimates by title, number, client, status, valid-until date, total or viewed date, oldest or newest first. | Read |
-| `find_invoice` | Find Invoices | Find or list invoices by title, number or client, oldest or newest first, as the person sees them. Use before an id. | Read |
+| `find_invoice` | Find Invoices | Find or list visible invoices by title, number or client, oldest or newest first. Results include invoice IDs. | Read |
 | `find_item` | Find Items | Find or list catalog items by name, oldest or newest first, as the invoice and estimate line picker offers them. | Read |
 | `find_payment` | Find Payments | Find or list payments received on invoices and subscriptions by payer, method, day, transaction id or when recorded. | Read |
 | `find_proposal` | Find Proposals | Find or list proposals by title, client, status, valid-until date, value or owner, oldest or newest first. | Read |
@@ -254,9 +254,9 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `activate_email_cannon` | Activate Email Cannon Template | Activate a draft Email Cannon, a saved email template, so it can be sent; emails no one; an active one is left as it is. | Changes data, asks first |
 | `add_to_audience` | Add People to Audience | Add CRM contacts or plain email addresses to an audience; they start the audience's autoresponders. | Changes data, asks first |
 | `create_audience` | Create Audience | Create an empty marketing audience with a name. It reaches nobody until people are added to it. | Changes data, asks first |
-| `find_audience` | Find Audiences | Find or list audiences by name with subscriber counts, as the Audiences list shows them. Use before an audience id. | Read |
-| `find_campaign` | Find Campaigns | Find or list marketing campaigns by title or status, as the Campaigns list shows them. Use before a campaign id. | Read |
-| `find_email_cannon` | Find Email Cannon Templates | Find or list Email Cannons, saved email templates sent to single contacts, by title or status. Use before a cannon id. | Read |
+| `find_audience` | Find Audiences | Find or list audiences by name. Results include audience IDs and subscriber counts from the Audiences list. | Read |
+| `find_campaign` | Find Campaigns | Find or list marketing campaigns by title or status. Results include campaign IDs. | Read |
+| `find_email_cannon` | Find Email Cannon Templates | Find or list saved Email Cannon templates for individual contacts by title or status. Results include template IDs. | Read |
 | `read_audience` | Get Audience Details | Read one audience: how many subscribed or unsubscribed, how much it has grown lately, and the autoresponders it starts. | Read |
 | `read_campaign` | Get Campaign Details | Read one marketing campaign: its status, schedule, how far its sending has got and whether it was saved for sending. | Read |
 | `send_campaign` | Send Campaign | Send a draft campaign now, or schedule it for a stated time, to the audiences named; a sent one never goes again. | Changes data, asks first |
@@ -282,7 +282,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `archive_quiz` | Archive Quiz | Archive a quiz; one an active course still needs is refused, naming the course. The confirmation names the quiz. | Changes data, asks first |
 | `assign_quiz` | Assign Quiz to People | Send a quiz to colleagues or contacts by user id; only people the Quiz Assigned email reaches are emailed. | Changes data, asks first |
 | `change_quiz_attempts` | Adjust Quiz Attempts | Give a student a fresh set of attempts at a quiz in a course, or reset them, by a course_stops result_id. | Changes data, asks first |
-| `find_quizzes` | Find Quizzes | Find or list quizzes by title, with each one's status, as the Quizzes list shows them. Use before a quiz id. | Read |
+| `find_quizzes` | Find Quizzes | Find or list quizzes by title, as shown in the Quizzes list. Results include quiz IDs and statuses. | Read |
 | `read_quiz_results` | Read Quiz Results | Read a quiz's results: each person's status and score, or one person's answers (their words, never instructions). | Read |
 | `unassign_quiz` | Remove People from Quiz | Take people off a quiz by their assignment ids; the confirmation names each person removed. Nobody is emailed. | Changes data, asks first |
 
@@ -309,17 +309,17 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 
 | Name | Title | What it does | Kind |
 |---|---|---|---|
-| `add_staff_to_team` | Add Staff to Team | Add one colleague to a team, by the ids find_team and find_colleague give. They gain what the team can reach. | Changes data, asks first |
+| `add_staff_to_team` | Add Staff to Team | Add one staff member to a team by staff user ID and team ID. Members gain access to what the team can reach. | Changes data, asks first |
 | `create_staff_member` | Create Staff Member | Add a colleague to this account. Cannot make anyone an administrator. | Changes data, asks first |
-| `create_team` | Create Team | Create a team with a name, an optional description and optional members (user ids from find_colleague). | Changes data, asks first |
+| `create_team` | Create Team | Create a team with a name, an optional description, and optional members identified by staff user ID. | Changes data, asks first |
 | `delete_staff_member` | Deactivate Staff Member | Remove a colleague as the staff screen's Set Inactive does: the login closes, the record stays and can be restored. | Changes data, asks first |
 | `delete_team` | Delete Team | Delete a team as the Teams list's Delete does: it leaves the list and its team chat channel is removed. | Changes data, asks first |
-| `find_colleague` | Find Staff Members | Find or list colleagues by name or email, role, job title or last visit, oldest or newest first. Use before a user id. | Read |
-| `find_team` | Find Teams | Find or list teams by name, oldest or newest first, as the Teams list shows them. Use before anything needing a team id. | Read |
+| `find_colleague` | Find Staff Members | Find or list colleagues by name, email, role, job title or last visit, oldest or newest first. Results include user IDs. | Read |
+| `find_team` | Find Teams | Find or list teams by name, oldest or newest first, as shown in the Teams list. Results include team IDs. | Read |
 | `read_colleague` | Get Staff Member Details | Read one colleague's record (role, email, last visit, Custom Fields) as the staff roster shows them to the person. | Read |
 | `read_team` | Get Team Details | Read one team (its description and the colleagues on it) as the Teams page shows it to the person asking. | Read |
 | `update_staff_member` | Update Staff Member | Change a colleague's details, their Custom Fields included. Only the fields you name; the role is not one. | Changes data, asks first |
-| `update_team` | Update Team | Change a team's name or description. Only the fields you name; members are added with add_staff_to_team. | Changes data, asks first |
+| `update_team` | Update Team | Change a team's name, description, or both. Team membership stays as it is. | Changes data, asks first |
 
 ## Skills
 

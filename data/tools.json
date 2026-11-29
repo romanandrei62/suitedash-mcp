@@ -70,7 +70,7 @@
     {
       "name": "add_staff_to_team",
       "title": "Add Staff to Team",
-      "description": "Asks the person to confirm in the app before it acts. Add one colleague to a team, by the ids find_team and find_colleague give. They gain what the team can reach.",
+      "description": "Asks the person to confirm in the app before it acts. Add one staff member to a team by staff user ID and team ID. Members gain access to what the team can reach.",
       "annotations": {
         "title": "Add Staff to Team",
         "readOnlyHint": false,
@@ -94,7 +94,7 @@
     {
       "name": "add_task_follower",
       "title": "Add Task Follower",
-      "description": "Asks the person to confirm in the app before it acts. Add one person to a task's followers, by the user id find_colleague gives; followers are sent its comments.",
+      "description": "Asks the person to confirm in the app before it acts. Add an eligible person to a task by user ID. Followers receive the task's comments.",
       "annotations": {
         "title": "Add Task Follower",
         "readOnlyHint": false,
@@ -142,7 +142,7 @@
     {
       "name": "adjust_client_balance",
       "title": "Adjust Client Balance",
-      "description": "Asks the person to confirm in the app before it acts. Top up, take away from or set a client's prepaid balance (credit, hours, sessions), by the id read_client_balance gives.",
+      "description": "Asks the person to confirm in the app before it acts. Add, subtract or set a client's prepaid credit, hours or sessions by balance ID.",
       "annotations": {
         "title": "Adjust Client Balance",
         "readOnlyHint": false,
@@ -298,7 +298,7 @@
     {
       "name": "bill_timer",
       "title": "Bill Timer",
-      "description": "Asks the person to confirm in the app before it acts. Bill the stretches preview_timer_billing priced, its priced value repeated; bills nothing if anything changed.",
+      "description": "Asks the person to confirm in the app before it acts. Bill time from one timer using its pricing preview. A changed price or billing selection prevents billing.",
       "annotations": {
         "title": "Bill Timer",
         "readOnlyHint": false,
@@ -310,7 +310,7 @@
     {
       "name": "bill_timers",
       "title": "Bill Several Timers",
-      "description": "Asks the person to confirm in the app before it acts. Bill several timers onto one document at the price preview_timer_billing gave; bills nothing if anything changed.",
+      "description": "Asks the person to confirm in the app before it acts. Bill multiple timers on one document using their pricing preview. A changed price or selection prevents billing.",
       "annotations": {
         "title": "Bill Several Timers",
         "readOnlyHint": false,
@@ -646,7 +646,7 @@
     {
       "name": "create_team",
       "title": "Create Team",
-      "description": "Asks the person to confirm in the app before it acts. Create a team with a name, an optional description and optional members (user ids from find_colleague).",
+      "description": "Asks the person to confirm in the app before it acts. Create a team with a name, an optional description, and optional members identified by staff user ID.",
       "annotations": {
         "title": "Create Team",
         "readOnlyHint": false,
@@ -862,7 +862,7 @@
     {
       "name": "delete_time_entry",
       "title": "Delete Time Entry",
-      "description": "Asks the person to confirm in the app before it acts. Delete one or several stretches of a timer by their ids from read_timer; one running or invoiced refuses them all.",
+      "description": "Asks the person to confirm in the app before it acts. Delete selected stretches of a timer by ID. If any stretch is running or invoiced, none are deleted.",
       "annotations": {
         "title": "Delete Time Entry",
         "readOnlyHint": false,
@@ -910,7 +910,7 @@
     {
       "name": "find_audience",
       "title": "Find Audiences",
-      "description": "Find or list audiences by name with subscriber counts, as the Audiences list shows them. Use before an audience id.",
+      "description": "Find or list audiences by name. Results include audience IDs and subscriber counts from the Audiences list.",
       "annotations": {
         "title": "Find Audiences",
         "readOnlyHint": true,
@@ -922,7 +922,7 @@
     {
       "name": "find_campaign",
       "title": "Find Campaigns",
-      "description": "Find or list marketing campaigns by title or status, as the Campaigns list shows them. Use before a campaign id.",
+      "description": "Find or list marketing campaigns by title or status. Results include campaign IDs.",
       "annotations": {
         "title": "Find Campaigns",
         "readOnlyHint": true,
@@ -934,7 +934,7 @@
     {
       "name": "find_circle",
       "title": "Find Circles",
-      "description": "Find or list circles by name, oldest or newest first, as the Circles list shows them. Use before a circle id.",
+      "description": "Find or list circles by name, oldest or newest first, as shown in the Circles list. Results include circle IDs.",
       "annotations": {
         "title": "Find Circles",
         "readOnlyHint": true,
@@ -946,7 +946,7 @@
     {
       "name": "find_colleague",
       "title": "Find Staff Members",
-      "description": "Find or list colleagues by name or email, role, job title or last visit, oldest or newest first. Use before a user id.",
+      "description": "Find or list colleagues by name, email, role, job title or last visit, oldest or newest first. Results include user IDs.",
       "annotations": {
         "title": "Find Staff Members",
         "readOnlyHint": true,
@@ -1006,7 +1006,7 @@
     {
       "name": "find_email_cannon",
       "title": "Find Email Cannon Templates",
-      "description": "Find or list Email Cannons, saved email templates sent to single contacts, by title or status. Use before a cannon id.",
+      "description": "Find or list saved Email Cannon templates for individual contacts by title or status. Results include template IDs.",
       "annotations": {
         "title": "Find Email Cannon Templates",
         "readOnlyHint": true,
@@ -1054,7 +1054,7 @@
     {
       "name": "find_invoice",
       "title": "Find Invoices",
-      "description": "Find or list invoices by title, number or client, oldest or newest first, as the person sees them. Use before an id.",
+      "description": "Find or list visible invoices by title, number or client, oldest or newest first. Results include invoice IDs.",
       "annotations": {
         "title": "Find Invoices",
         "readOnlyHint": true,
@@ -1102,7 +1102,7 @@
     {
       "name": "find_project",
       "title": "Find Projects",
-      "description": "Find or list projects by name, oldest or newest first, on the Projects list of the person asking. Use before its id.",
+      "description": "Find or list visible projects by name, oldest or newest first. Results include project IDs.",
       "annotations": {
         "title": "Find Projects",
         "readOnlyHint": true,
@@ -1126,7 +1126,7 @@
     {
       "name": "find_quizzes",
       "title": "Find Quizzes",
-      "description": "Find or list quizzes by title, with each one's status, as the Quizzes list shows them. Use before a quiz id.",
+      "description": "Find or list quizzes by title, as shown in the Quizzes list. Results include quiz IDs and statuses.",
       "annotations": {
         "title": "Find Quizzes",
         "readOnlyHint": true,
@@ -1162,7 +1162,7 @@
     {
       "name": "find_task",
       "title": "Find Tasks",
-      "description": "Find or list tasks by title, oldest or newest first, or one project's, on the person's task lists. Use before its id.",
+      "description": "Find or list visible tasks by title or project, oldest or newest first. Results include task IDs.",
       "annotations": {
         "title": "Find Tasks",
         "readOnlyHint": true,
@@ -1174,7 +1174,7 @@
     {
       "name": "find_team",
       "title": "Find Teams",
-      "description": "Find or list teams by name, oldest or newest first, as the Teams list shows them. Use before anything needing a team id.",
+      "description": "Find or list teams by name, oldest or newest first, as shown in the Teams list. Results include team IDs.",
       "annotations": {
         "title": "Find Teams",
         "readOnlyHint": true,
@@ -2722,7 +2722,7 @@
     {
       "name": "update_team",
       "title": "Update Team",
-      "description": "Asks the person to confirm in the app before it acts. Change a team's name or description. Only the fields you name; members are added with add_staff_to_team.",
+      "description": "Asks the person to confirm in the app before it acts. Change a team's name, description, or both. Team membership stays as it is.",
       "annotations": {
         "title": "Update Team",
         "readOnlyHint": false,
@@ -2734,7 +2734,7 @@
     {
       "name": "update_time_entry",
       "title": "Update Time Entry",
-      "description": "Asks the person to confirm in the app before it acts. Correct one stretch of a timer by its id from read_timer; one running or on an invoice is refused.",
+      "description": "Asks the person to confirm in the app before it acts. Correct one stretch of a timer by ID. A running stretch or one already on an invoice cannot be changed.",
       "annotations": {
         "title": "Update Time Entry",
         "readOnlyHint": false,
