@@ -166,7 +166,7 @@
     {
       "name": "apply_auto_template",
       "title": "Apply Auto-Template to Record",
-      "description": "Asks the person to confirm in the app before it acts. Apply the Auto-Template an Auto-Decision Skill chose to a contact or company, only once the person has said yes.",
+      "description": "Asks the person to confirm in the app before it acts. Apply the Auto-Template an Auto-Decision Skill chose to a contact or company.",
       "annotations": {
         "title": "Apply Auto-Template to Record",
         "readOnlyHint": false,
@@ -478,7 +478,7 @@
     {
       "name": "create_company",
       "title": "Create Company",
-      "description": "Asks the person to confirm in the app before it acts. Add a company to the CRM, only when the person asks to add one. Needs an existing contact to represent it.",
+      "description": "Asks the person to confirm in the app before it acts. Add a company to the CRM. Needs an existing contact to represent it.",
       "annotations": {
         "title": "Create Company",
         "readOnlyHint": false,
@@ -574,7 +574,7 @@
     {
       "name": "create_item",
       "title": "Create Item",
-      "description": "Asks the person to confirm in the app before it acts. Add a one-time item to the account's catalog, offered by every invoice and estimate picker. Only when asked.",
+      "description": "Asks the person to confirm in the app before it acts. Add a one-time item to the account's catalog, offered by every invoice and estimate picker.",
       "annotations": {
         "title": "Create Item",
         "readOnlyHint": false,
@@ -1846,7 +1846,7 @@
     {
       "name": "remove_task_follower",
       "title": "Remove Task Follower",
-      "description": "Asks the person to confirm in the app before it acts. Remove one person from a task's followers; subtasks they hold go back to its assignee only when asked to.",
+      "description": "Asks the person to confirm in the app before it acts. Remove one person from a task's followers; subtasks they hold go back to its assignee only with return_held_subtasks.",
       "annotations": {
         "title": "Remove Task Follower",
         "readOnlyHint": false,
@@ -2254,7 +2254,7 @@
     {
       "name": "send_portal_invite",
       "title": "Send Portal Invitation",
-      "description": "Asks the person to confirm in the app before it acts. Email a prospect or client their portal invitation, until accepted. Not after convert_contact emailed it.",
+      "description": "Asks the person to confirm in the app before it acts. Email a prospect or client their portal invitation, or send it again until it is accepted.",
       "annotations": {
         "title": "Send Portal Invitation",
         "readOnlyHint": false,
@@ -2566,7 +2566,7 @@
     {
       "name": "update_document_draft",
       "title": "Update Draft Document",
-      "description": "Asks the person to confirm in the app before it acts. Replace a draft document's whole content. Call without body first to get it, then send it back changed.",
+      "description": "Asks the person to confirm in the app before it acts. Replace a draft document's whole content with body; without body, it returns the content and changes nothing.",
       "annotations": {
         "title": "Update Draft Document",
         "readOnlyHint": false,
