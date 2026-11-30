@@ -2,7 +2,7 @@
 
 This list is generated from the live SuiteDash MCP server's tool definitions. Nobody edits it by hand.
 
-Last updated: 2026-11-29 (UTC).
+Last updated: 2026-11-30 (UTC).
 
 The server's own `tools/list` is always authoritative. Your A.I. app loads the live list each time it connects, and each person is offered only the tools an admin switched on for them that the account's plan includes.
 
@@ -36,11 +36,11 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `add_company_tag` | Add Company Tag | Give a company one or more tags by name, keeping the tags it has; a tag the account lacks is made. | Changes data, asks first |
 | `add_contact_tag` | Add Contact Tag | Give a contact one or more tags by name, keeping the tags it has; a tag the account lacks is made. | Changes data, asks first |
 | `add_contact_to_circle` | Add Contact to Circle | Add a client or prospect to a circle; they gain its portal access and are emailed its shared files. | Changes data, asks first |
-| `apply_auto_template` | Apply Auto-Template to Record | Apply the Auto-Template an Auto-Decision Skill chose to a contact or company, only once the person has said yes. | Changes data, asks first |
+| `apply_auto_template` | Apply Auto-Template to Record | Apply the Auto-Template an Auto-Decision Skill chose to a contact or company. | Changes data, asks first |
 | `claim_contact` | Claim Contact | Claim for the salesperson asking a contact or company nobody holds, as Claim on the CRM screen does. | Changes data, asks first |
 | `convert_contact` | Convert Contact | Move a lead to prospect or client, or a prospect to client, as Convert on the CRM screen does; it gets a portal login. | Changes data, asks first |
 | `create_circle` | Create Circle | Create a circle with a name, an optional description and an optional color. It starts with no members. | Changes data |
-| `create_company` | Create Company | Add a company to the CRM, only when the person asks to add one. Needs an existing contact to represent it. | Changes data, asks first |
+| `create_company` | Create Company | Add a company to the CRM. Needs an existing contact to represent it. | Changes data, asks first |
 | `create_contact` | Create Contact | Add a person to the CRM, at an existing company when the person names one. | Changes data, asks first |
 | `create_follow_up` | Create Follow-Up | Set a follow-up with a contact, as Add Follow-Up does; on their calendar, it can email them. | Changes data, asks first |
 | `create_note` | Create Note | Leave a note on a contact, a company, a project or a deal. | Changes data, asks first |
@@ -64,7 +64,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `remove_contact_from_circle` | Remove Contact from Circle | Take a person out of a circle; they lose its portal access. | Changes data, asks first |
 | `remove_contact_tag` | Remove Contact Tag | Take one tag off a contact by its name, as read_contact lists it; the contact's other tags stay. | Changes data, asks first |
 | `restore_contact` | Restore Contact | Bring back an inactive contact (find_contact with inactive true), as Set Active does; they rejoin their marketing lists. | Changes data, asks first |
-| `send_portal_invite` | Send Portal Invitation | Email a prospect or client their portal invitation, until accepted. Not after convert_contact emailed it. | Changes data, asks first |
+| `send_portal_invite` | Send Portal Invitation | Email a prospect or client their portal invitation, or send it again until it is accepted. | Changes data, asks first |
 | `set_circle_status` | Set Circle Status | Switch a circle on or off; off takes its portal access from its members. | Changes data, asks first |
 | `set_company_primary_contact` | Set Company Primary Contact | Make a contact the primary contact who may act for a company, as its page does; it can email them that they now do. | Changes data, asks first |
 | `set_contact_salespeople` | Set Contact Salespeople | Set a contact's primary salesperson and the salespeople it is shared with, or unassign it, as the contact page does. | Changes data, asks first |
@@ -122,7 +122,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `read_task` | Get Task Details | Read one task in full, its project and who it is assigned to, when the person asking sees it on one of their task lists. | Read |
 | `read_work_request` | Get Work Request Details | Read one client's work request: what was asked, its items, answers, messages, price and what it converted to. | Read |
 | `remove_task_dependency` | Remove Task Dependency | Remove a task's dependency, so it no longer waits on the other task, hidden or locked. | Changes data, asks first |
-| `remove_task_follower` | Remove Task Follower | Remove one person from a task's followers; subtasks they hold go back to its assignee only when asked to. | Changes data, asks first |
+| `remove_task_follower` | Remove Task Follower | Remove one person from a task's followers; subtasks they hold go back to its assignee only with return_held_subtasks. | Changes data, asks first |
 | `remove_task_recurrence` | Remove Task Recurrence | Stop a recurring task: it no longer repeats or recurs, and the copies already made stay. | Changes data, asks first |
 | `restore_project` | Restore Archived Project | Bring an archived project back onto the Projects list. | Changes data, asks first |
 | `restore_subtask` | Restore Subtask | Bring back a deleted subtask (a checklist step) of a task, each named by its title or id. | Changes data, asks first |
@@ -174,7 +174,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `cancel_subscription` | Cancel Subscription | Cancel a subscription for good: it can email the client, fire the webhook and end paid and course access. | Changes data, asks first |
 | `create_estimate` | Create Draft Estimate | Draft an estimate: a quote, not a bill. It is never sent. | Changes data |
 | `create_invoice_draft` | Create Draft Invoice | Draft an invoice for a client. It is never sent; a person decides that. | Changes data |
-| `create_item` | Create Item | Add a one-time item to the account's catalog, offered by every invoice and estimate picker. Only when asked. | Changes data, asks first |
+| `create_item` | Create Item | Add a one-time item to the account's catalog, offered by every invoice and estimate picker. | Changes data, asks first |
 | `create_proposal` | Create Draft Proposal | Draft a proposal: a document of pages, not a bill. It is never sent. | Changes data |
 | `delete_estimate` | Delete Draft Estimate | Delete a draft estimate as the estimate list's Delete lets the person asking. One already sent or approved stays. | Changes data, asks first |
 | `delete_invoice_draft` | Delete Draft Invoice | Delete a draft invoice as the invoice list's Delete lets the person asking. Anything already sent or paid stays. | Changes data, asks first |
@@ -230,7 +230,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `remind_document_signers` | Remind Document Signers | Remind a document's waiting signers to sign: each one still asked is emailed a reminder now. | Changes data, asks first |
 | `resend_document` | Resend Document for Signature | Resend a document out for signature: everyone still asked to sign is emailed again. | Changes data, asks first |
 | `send_document` | Send Document | Send a draft document for signature: its first signers are emailed, later signers in their turn. | Changes data, asks first |
-| `update_document_draft` | Update Draft Document | Replace a draft document's whole content. Call without body first to get it, then send it back changed. | Changes data, asks first |
+| `update_document_draft` | Update Draft Document | Replace a draft document's whole content with body; without body, it returns the content and changes nothing. | Changes data, asks first |
 | `void_document` | Void Document | Void a document so it can no longer be signed: its waiting signers are closed and everyone it asked is emailed. | Changes data, asks first |
 
 ## Support
