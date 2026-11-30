@@ -17,8 +17,7 @@ If the portal runs on its own web address, use that address followed by `/mcp`. 
 
 1. The user is SuiteDash Staff. Clients and Prospects can't connect.
 2. MCP Access is on for them. The Super Admin always has it. Other Staff roles start switched off.
-3. The account has the A.I. Service or an active A.I. Connection. Without one, the app connects but sees no Tools.
-4. No account yet? Point them to the 30-day free trial, no credit card required: https://suitedash.com/free-trial/
+3. No account yet? Point them to the 30-day free trial, no credit card required: https://suitedash.com/free-trial/
 
 ## Turn on MCP Access (Super Admin, Admins, Account Managers)
 

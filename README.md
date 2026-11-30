@@ -35,25 +35,29 @@ Just ask in plain words. A few to try:
 - "Find every client tagged Onboarding and show their open projects."
 - "Create a task for Sarah on the Website Redesign project, due Friday."
 - "Add a new lead for Acme Co. with Jane Doe as the primary contact."
-- "What Skills does my account have? Run the Lead Follow-up skill for Jane Doe."
+- "What Skills does my account have? Use the Lead Follow-up skill for Jane Doe."
 - "Which invoices are still unpaid?"
 
 ## Tools
 
-About 160 tools across 25+ toolkits. The full list is in [TOOLS.md](TOOLS.md), and your app always loads the live list when it connects. Each Tool does what a screen in your portal does:
+More than 200 tools across 25+ toolkits. The full list is in [TOOLS.md](TOOLS.md), and your app always loads the live list when it connects. Each Tool does what a screen in your portal does:
 
 | Area | What it covers |
 |---|---|
-| CRM | Find, read, create, update and delete Contacts, Companies and Notes; add or remove Tags; manage Circles; link a Contact to a Company; convert a Contact's Role; set Follow-ups; send a Portal Access Invitation |
-| Projects and Tasks | Find, read, create, update, archive and delete Projects and Tasks; apply a Project Template; add subtasks and comments; handle Work Requests |
-| Office | Find and read Invoices, Estimates, Proposals, Payments and Subscriptions; create and update Invoice drafts, Estimates and Proposals; add Items; record a payment; track Expenses |
+| CRM | Find, read, create, update and delete Contacts, Companies and Notes; add or remove Tags on Contacts and Companies; manage Circles; link a Contact to a Company; convert a Contact's Role; set Follow-ups; send a Portal Access Invitation; link a text conversation from an unknown number to a Contact |
+| Projects and Tasks | Find, read, create, update, archive and delete Projects and Tasks; apply a Project Template; manage subtasks, comments, followers, dependencies and repeats; handle Work Requests |
+| Office | Find and read Invoices, Estimates, Proposals, Documents, Payments, Subscriptions and Items; create and update Invoice drafts, Estimates and Proposals; send an Invoice or an Estimate and resend an open Invoice; create a Document from a template, send it for signature, remind its signers or void it; record a payment; read or adjust a Client's prepaid balance; track Expenses; generate and manage Sales Rooms |
 | Deals | Find, create, update, move, close and reopen Deals, and read the Deal forecast |
-| Time tracking | Start, pause and finish timers, log time and bill it |
+| Time tracking | Start, pause, resume and complete Timers, one or several at once; log time and correct Time Entries; read a timesheet week; bill one Timer or several onto one Invoice |
+| Marketing | Find and read Campaigns, Audiences and Email Cannons; create an Audience and add people to it; send or schedule a Campaign; activate, test and send an Email Cannon |
+| Onboarding | Read a person's FLOW and Checklist progress; assign a FLOW or a Checklist; reply to a FLOW help request; complete a Checklist step |
+| Quizzes | Find Quizzes and read results; assign a Quiz or remove people from it; adjust attempts; archive a Quiz |
+| Support | Find and read Support Tickets; create one; reply; add an internal note; assign, tag, and set status or priority |
 | Staff and Teams | Find and read colleagues and Teams, add or update a Staff member, and manage Teams |
 | Reports | Run reports such as Sales Pipeline, Invoice Status, Payments Received, Profit and Loss, Timesheets and Overdue Tasks |
-| Skills | List the Skills enabled for you and run one through an Agent |
+| Skills | List the Skills enabled for you and open one. Your A.I. app follows the Skill's written steps using the Tools above. SuiteDash runs no Agent and calls no A.I. model for it. |
 
-Some Tools also need your plan to include that feature. For example, the Proposal Tools need Proposals and the Deal Tools need Deals. Each person is offered only the Tools an admin switched on for them that the account's plan includes.
+Some Tools also need your plan to include that feature. For example, the Proposal Tools need Proposals, the Deal Tools need Deals and the Support Tools need Support Tickets. Each person is offered only the Tools an admin switched on for them that the account's plan includes.
 
 What it doesn't do: set up your Custom URL, Payment Gateways, Forms or FLOWs. It can't see any other SuiteDash account.
 
@@ -62,7 +66,7 @@ What it doesn't do: set up your Custom URL, Payment Gateways, Forms or FLOWs. It
 - **Staff only.** Clients and Prospects can't connect an A.I. app.
 - **Your permissions, nothing more.** Your assistant sees only what your own SuiteDash screens show you and can only do what your role allows.
 - **The Super Admin can always connect**, with every Tool and Skill, and that can't be switched off. Other Staff roles start switched off.
-- **Your account needs the A.I. Service or an active A.I. Connection.** Without one, your A.I. app still connects but sees no Tools. A new free trial already includes the A.I. Service's free monthly tier, so it's ready.
+- **No A.I. Service needed.** Your A.I. app brings its own A.I., and your portal brings the Tools. You don't need the A.I. Service or an A.I. Connection to connect.
 
 ### Turn on MCP Access for your team
 
@@ -88,7 +92,7 @@ Tip: set up your Custom URL before you connect. Changing your portal's address l
 
 ## Connect in your A.I. app
 
-Before you start, your account needs the A.I. Service or an active A.I. Connection, and MCP Access has to be on for you. In every app the steps are the same: add the server address, sign in to SuiteDash when asked, press **Allow**. Swap in your own MCP Address if your card shows a different one.
+Before you start, MCP Access has to be on for you. In every app the steps are the same: add the server address, sign in to SuiteDash when asked, press **Allow**. Swap in your own MCP Address if your card shows a different one.
 
 ### Claude (claude.ai and Claude Desktop)
 
@@ -182,7 +186,7 @@ Add a remote MCP server using Streamable HTTP with only the address `https://app
 - It never charges a card or sends funds. Recording a payment, changing a balance or canceling a Subscription asks you first.
 - If your A.I. app resends the same request within 15 minutes, SuiteDash returns the first result instead of doing it twice.
 
-Read each approval before you click. A connected app can send a Portal Access Invitation, record a payment or delete a record if your role allows it, and a sent invitation can't be taken back.
+Read each approval before you click. A connected app can send an Invoice, a Campaign or a Portal Access Invitation, record a payment or delete a record if your role allows it, and an email that has been sent can't be taken back.
 
 **Limits.** Each connected app can make up to 60 requests a minute. Each person can make up to 120 a minute across all their apps, and the whole account up to 600 a minute. There's no daily limit.
 
@@ -192,7 +196,7 @@ Read each approval before you click. A connected app can send a Portal Access In
 
 **Privacy.** When your assistant calls a tool, SuiteDash returns the records that tool asked for, limited to what your permissions allow. The A.I. app's provider receives that data under its own terms. SuiteDash logs each call (time, app, person, tool) and keeps it for 90 days. SuiteDash does not use your MCP traffic to train A.I. models. See our [privacy policy](https://suitedash.com/privacy-policy/).
 
-**Cost.** Finding, reading and changing records doesn't use your A.I. usage. Running a Skill from your A.I. app does, and it shows in your A.I. usage as Skill Runs from MCP Apps. Your A.I. app's own subscription (your Claude or ChatGPT plan, for example) is separate.
+**Cost.** Finding, reading and changing records doesn't use your SuiteDash A.I. usage, and neither does using a Skill. Your A.I. app does that work itself. Your A.I. app's own subscription (your Claude or ChatGPT plan, for example) is separate.
 
 ## Links
 
