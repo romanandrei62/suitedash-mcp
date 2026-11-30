@@ -30,7 +30,6 @@ Example config for clients that read `mcpServers`:
 
 - The user must be SuiteDash Staff. Clients and Prospects can't connect.
 - MCP Access must be on for the user. The Super Admin always has it. For everyone else, an admin turns it on in **A.I. Studio > MCP Access** (for a role) or **Manage Staff > row menu > MCP Access** (for one person).
-- The account needs the A.I. Service or an active A.I. Connection.
 - No account yet? Start a 30-day free trial, no credit card required, at https://suitedash.com/free-trial/.
 
 ## Tools
@@ -39,7 +38,7 @@ The client loads the live tool list when it connects. The full list, with what e
 
 ## Troubleshooting
 
-- **Connected, but no tools appear.** The account needs the A.I. Service or an active A.I. Connection. Ask an administrator to add one, then reconnect. Also check that MCP Access is on for the user in **A.I. Studio > MCP Access**.
+- **Connected, but no tools appear.** Check that MCP Access is on for the user, and that their role has Tools switched on, in **A.I. Studio > MCP Access**. Then reconnect.
 - **"MCP access is not enabled for you."** An administrator hasn't turned on MCP Access for the user's role or for them, in **A.I. Studio > MCP Access**.
 - **"This Tool is not enabled for you."** That Tool is switched off for the user's role or for them in MCP Access.
 - **"Can't Connect This App."** The address belongs to another account. Use the address shown on the user's own Connected A.I. Apps card.
