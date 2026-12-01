@@ -2,7 +2,7 @@
 
 This list is generated from the live SuiteDash MCP server's tool definitions. Nobody edits it by hand.
 
-Last updated: 2026-11-30 (UTC).
+Last updated: 2026-12-01 (UTC).
 
 The server's own `tools/list` is always authoritative. Your A.I. app loads the live list each time it connects, and each person is offered only the tools an admin switched on for them that the account's plan includes.
 
@@ -60,10 +60,10 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `read_contact` | Get Contact Details | Read one contact in full (custom fields, company and the companies it represents) as the person asking could open it. | Read |
 | `read_follow_up` | Get Follow-Up Details | Read one follow-up: contact, host, when, category, status, who sees it, whose calendars it is on. | Read |
 | `read_note` | Get Note Details | Read one note (message, author, the record it is on) as the person asking would see it on its notes tab. | Read |
-| `remove_company_tag` | Remove Company Tag | Take one tag off a company by its name, as read_company lists it; the company's other tags stay. | Changes data, asks first |
+| `remove_company_tag` | Remove Company Tag | Take one tag off a company by its name; the company's other tags stay. | Changes data, asks first |
 | `remove_contact_from_circle` | Remove Contact from Circle | Take a person out of a circle; they lose its portal access. | Changes data, asks first |
-| `remove_contact_tag` | Remove Contact Tag | Take one tag off a contact by its name, as read_contact lists it; the contact's other tags stay. | Changes data, asks first |
-| `restore_contact` | Restore Contact | Bring back an inactive contact (find_contact with inactive true), as Set Active does; they rejoin their marketing lists. | Changes data, asks first |
+| `remove_contact_tag` | Remove Contact Tag | Take one tag off a contact by its name; the contact's other tags stay. | Changes data, asks first |
+| `restore_contact` | Restore Contact | Bring back an inactive contact, as Set Active does; they rejoin their marketing lists. | Changes data, asks first |
 | `send_portal_invite` | Send Portal Invitation | Email a prospect or client their portal invitation, or send it again until it is accepted. | Changes data, asks first |
 | `set_circle_status` | Set Circle Status | Switch a circle on or off; off takes its portal access from its members. | Changes data, asks first |
 | `set_company_primary_contact` | Set Company Primary Contact | Make a contact the primary contact who may act for a company, as its page does; it can email them that they now do. | Changes data, asks first |
@@ -98,8 +98,8 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `add_subtask` | Add Subtask | Add a subtask (a checklist step) under a task named by its title or id; it goes to that task's assignee. | Changes data, asks first |
 | `add_task_follower` | Add Task Follower | Add an eligible person to a task by user ID. Followers receive the task's comments. | Changes data, asks first |
 | `apply_project_template` | Apply Task Template to Project | Apply one of the account's task templates to a project, dated from a chosen day. | Changes data, asks first |
-| `archive_project` | Archive Project | Archive a project off the Projects list; restore_project brings it back. | Changes data, asks first |
-| `archive_work_request` | Archive Work Request | Archive a client's work request, moving it off the Work Requests list; restore_work_request brings it back. | Changes data, asks first |
+| `archive_project` | Archive Project | Archive a project off the Projects list. It can be restored. | Changes data, asks first |
+| `archive_work_request` | Archive Work Request | Archive a client's work request, moving it off the Work Requests list. It can be restored. | Changes data, asks first |
 | `bill_task` | Bill Task | Bill a task: put it on a new or draft invoice or accumulating generator as a $0.00 line; takes no amount or due date. | Changes data, asks first |
 | `comment_on_task` | Comment on Task | Post a comment on a task, named by its title or id; its assignee and followers are told. | Changes data, asks first |
 | `convert_task_to_re_task` | Convert Task to Contact RE: Task | Make a task an RE: Task, a task related to a CRM contact or company: it is retitled "RE: name:" and leaves its project. | Changes data, asks first |
@@ -109,7 +109,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | `create_project` | Create Project | Start a project for a client. Dates are written the way this account writes them. | Changes data, asks first |
 | `create_task` | Create Task | Raise a task in a project or not, never a subtask: phase, type, start, tags, followers, waiting link, price, switches. | Changes data, asks first |
 | `delete_project` | Delete Project | Delete a project as the person asking could on the project screen. Its tasks, files and phases are retired with it. | Changes data, asks first |
-| `delete_subtask` | Delete Subtask | Delete one subtask (a checklist step) of a task, each named by its title or id; restore_subtask brings it back. | Changes data, asks first |
+| `delete_subtask` | Delete Subtask | Delete one subtask (a checklist step) of a task, each named by its title or id. It can be restored. | Changes data, asks first |
 | `delete_task` | Delete Task | Delete a task, as the person asking could on the task screen. Its files and subtasks go with it. | Changes data, asks first |
 | `delete_task_comment` | Delete Task Comment | Delete a comment the person wrote on a task, by its id, its words, or else their newest; never the Agent's own. | Changes data, asks first |
 | `duplicate_project` | Duplicate Project | Start a copy of a project with its tasks and team; it is made in the background. | Changes data, asks first |
