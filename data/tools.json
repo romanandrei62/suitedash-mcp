@@ -190,7 +190,7 @@
     {
       "name": "archive_project",
       "title": "Archive Project",
-      "description": "Asks the person to confirm in the app before it acts. Archive a project off the Projects list; restore_project brings it back.",
+      "description": "Asks the person to confirm in the app before it acts. Archive a project off the Projects list. It can be restored.",
       "annotations": {
         "title": "Archive Project",
         "readOnlyHint": false,
@@ -214,7 +214,7 @@
     {
       "name": "archive_work_request",
       "title": "Archive Work Request",
-      "description": "Asks the person to confirm in the app before it acts. Archive a client's work request, moving it off the Work Requests list; restore_work_request brings it back.",
+      "description": "Asks the person to confirm in the app before it acts. Archive a client's work request, moving it off the Work Requests list. It can be restored.",
       "annotations": {
         "title": "Archive Work Request",
         "readOnlyHint": false,
@@ -814,7 +814,7 @@
     {
       "name": "delete_subtask",
       "title": "Delete Subtask",
-      "description": "Asks the person to confirm in the app before it acts. Delete one subtask (a checklist step) of a task, each named by its title or id; restore_subtask brings it back.",
+      "description": "Asks the person to confirm in the app before it acts. Delete one subtask (a checklist step) of a task, each named by its title or id. It can be restored.",
       "annotations": {
         "title": "Delete Subtask",
         "readOnlyHint": false,
@@ -1798,7 +1798,7 @@
     {
       "name": "remove_company_tag",
       "title": "Remove Company Tag",
-      "description": "Asks the person to confirm in the app before it acts. Take one tag off a company by its name, as read_company lists it; the company's other tags stay.",
+      "description": "Asks the person to confirm in the app before it acts. Take one tag off a company by its name; the company's other tags stay.",
       "annotations": {
         "title": "Remove Company Tag",
         "readOnlyHint": false,
@@ -1822,7 +1822,7 @@
     {
       "name": "remove_contact_tag",
       "title": "Remove Contact Tag",
-      "description": "Asks the person to confirm in the app before it acts. Take one tag off a contact by its name, as read_contact lists it; the contact's other tags stay.",
+      "description": "Asks the person to confirm in the app before it acts. Take one tag off a contact by its name; the contact's other tags stay.",
       "annotations": {
         "title": "Remove Contact Tag",
         "readOnlyHint": false,
@@ -1930,7 +1930,7 @@
     {
       "name": "restore_contact",
       "title": "Restore Contact",
-      "description": "Asks the person to confirm in the app before it acts. Bring back an inactive contact (find_contact with inactive true), as Set Active does; they rejoin their marketing lists.",
+      "description": "Asks the person to confirm in the app before it acts. Bring back an inactive contact, as Set Active does; they rejoin their marketing lists.",
       "annotations": {
         "title": "Restore Contact",
         "readOnlyHint": false,
