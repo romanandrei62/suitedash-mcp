@@ -1280,6 +1280,18 @@
       }
     },
     {
+      "name": "list_silos",
+      "title": "List Silos",
+      "description": "Lists the Silos the signed-in staff member can search, with their IDs, names and what each covers.",
+      "annotations": {
+        "title": "List Silos",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "list_skills",
       "title": "List Skills",
       "description": "Lists the published Skills available to the signed-in staff member, including their IDs, names, kinds and summaries.",
@@ -2185,6 +2197,18 @@
       "description": "Run Uninvoiced Time and Value: billable time not yet invoiced and its value, by client, project, staff, task or date.",
       "annotations": {
         "title": "Run Uninvoiced Time and Value",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_silos",
+      "title": "Search Silos",
+      "description": "Searches the Silos available to the signed-in staff member by meaning and returns matching passages. Without silo_ids it searches all of them.",
+      "annotations": {
+        "title": "Search Silos",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,

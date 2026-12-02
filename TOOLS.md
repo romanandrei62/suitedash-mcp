@@ -2,11 +2,11 @@
 
 This list is generated from the live SuiteDash MCP server's tool definitions. Nobody edits it by hand.
 
-Last updated: 2026-12-01 (UTC).
+Last updated: 2026-12-02 (UTC).
 
 The server's own `tools/list` is always authoritative. Your A.I. app loads the live list each time it connects, and each person is offered only the tools an admin switched on for them that the account's plan includes.
 
-More than 230 tools: 75 read and 156 that change data.
+More than 230 tools: 77 read and 156 that change data.
 
 Kind: **Read** finds or reads something and changes nothing. **Changes data** creates, updates, sends or removes something in your account. **Changes data, asks first** means the person is asked to confirm in the app before the tool acts.
 
@@ -28,6 +28,7 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 - [Skills](#skills) (2)
 - [Messaging](#messaging) (1)
 - [Branding](#branding) (1)
+- [Other](#other) (2)
 
 ## CRM
 
@@ -339,3 +340,10 @@ Kind: **Read** finds or reads something and changes nothing. **Changes data** cr
 | Name | Title | What it does | Kind |
 |---|---|---|---|
 | `remove_branding_template` | Remove Branding Template | Take the applied Branding Template off the portal, leaving a clean look with its logos and the old look as a backup. | Changes data, asks first |
+
+## Other
+
+| Name | Title | What it does | Kind |
+|---|---|---|---|
+| `list_silos` | List Silos | Lists the Silos the signed-in staff member can search, with their IDs, names and what each covers. | Read |
+| `search_silos` | Search Silos | Searches the Silos available to the signed-in staff member by meaning and returns matching passages. Without silo_ids it searches all of them. | Read |
